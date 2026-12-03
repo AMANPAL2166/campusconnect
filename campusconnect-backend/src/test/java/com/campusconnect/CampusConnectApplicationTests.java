@@ -9,7 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(classes = CampusconnectBackendApplication.class)
+@SpringBootTest
 @Import(MySqlContainerConfig.class)
 class CampusConnectApplicationTests {
 

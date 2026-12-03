@@ -5,9 +5,8 @@ import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
+import jakarta.persistence.Entity;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
@@ -15,7 +14,7 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
 class ModuleBoundaryTest {
 
     private static final String BASE = "com.campusconnect";
-    private static final List<String> MODULES = List.of("auth", "profile");   // add each new module here
+    private static final List<String> MODULES = List.of("auth", "profile", "social");   // add social   // add each new module here
     private static final List<String> INTERNAL_LAYERS =
             List.of("web", "service", "repository", "domain", "security", "config");
 
@@ -36,8 +35,8 @@ class ModuleBoundaryTest {
     @Test
     void controllersNeverUseEntities() {
         noClasses().that().resideInAPackage("..web..")
-                .should().dependOnClassesThat().resideInAPackage("..domain..")
-                .because("the API speaks DTOs, never entities").check(classes);
+                .should().dependOnClassesThat().areAnnotatedWith(Entity.class)
+                .because("the API speaks DTOs; enums like PostType are fine, entities are not").check(classes);
     }
 
     @Test
