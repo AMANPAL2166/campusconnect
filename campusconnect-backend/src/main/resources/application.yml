@@ -21,6 +21,7 @@ spring:
       ddl-auto: validate             # Phase D, D4: Flyway owns the schema
     properties:
       hibernate:
+        generate_statistics: true     # lets a test COUNT SQL statements (N+1 proof)
         jdbc:
           time_zone: UTC
 
@@ -65,3 +66,5 @@ app:
     issuer: campusconnect
   storage:
     public-base-url: ""      # filled in the storage branch; empty means avatarUrl = null
+  posts:
+    max-per-hour: 20
