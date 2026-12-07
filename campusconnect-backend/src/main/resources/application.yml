@@ -68,3 +68,5 @@ app:
     public-base-url: ""      # filled in the storage branch; empty means avatarUrl = null
   posts:
     max-per-hour: 20
+  follows:
+    max-per-hour: 200       # ASSUMPTION: follow-spam guard, tune later (Phase J)

@@ -29,4 +29,10 @@ public class FeedController {
                                               @AuthenticationPrincipal AuthenticatedUser me) {
         return feed.byAuthor(me.id(), id, cursor, limit);
     }
+    @GetMapping("/feed/following")
+    public CursorPage<PostResponse> following(@RequestParam(required = false) String cursor,
+                                              @RequestParam(defaultValue = "20") int limit,
+                                              @AuthenticationPrincipal AuthenticatedUser me) {
+        return feed.following(me.id(), cursor, limit);
+    }
 }
