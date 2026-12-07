@@ -9,3 +9,5 @@ app:
     resend-per-ip: 1000
     resend-per-email: 3
     refresh-per-ip: 1000
+  follows:
+    max-per-hour: 100000
