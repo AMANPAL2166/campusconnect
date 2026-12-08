@@ -11,3 +11,5 @@ app:
     refresh-per-ip: 1000
   follows:
     max-per-hour: 100000
+  comments:
+    max-per-hour: 60        # ASSUMPTION: comment-spam guard (Phase J mein tune)

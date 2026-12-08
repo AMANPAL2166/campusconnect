@@ -253,7 +253,8 @@ class PostApiIT {
         items.forEach(n -> authorIds.add(n.get("author").get("id").asLong()));
         assertThat(items.size()).isEqualTo(20);
         assertThat(authorIds).hasSize(10);
-        // posts + authors + post_skills + skill names = 4. An N+1 version would be 1 + 20 + ...
-        assertThat(stats.getPrepareStatementCount()).isLessThanOrEqualTo(5);
+        // posts + authors + post_skills + skill names + like counts + comment counts + liked-by-me = 7.
+        // An N+1 version would be 1 + 20 + ... so the guard still means something.
+        assertThat(stats.getPrepareStatementCount()).isLessThanOrEqualTo(8);
     }
 }
