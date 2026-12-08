@@ -70,3 +70,5 @@ app:
     max-per-hour: 20
   follows:
     max-per-hour: 200       # ASSUMPTION: follow-spam guard, tune later (Phase J)
+  comments:
+    max-per-hour: 60        # ASSUMPTION: comment-spam guard (Phase J mein tune)
