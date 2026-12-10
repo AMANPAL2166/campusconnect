@@ -72,3 +72,5 @@ app:
     max-per-hour: 200       # ASSUMPTION: follow-spam guard, tune later (Phase J)
   comments:
     max-per-hour: 60        # ASSUMPTION: comment-spam guard (Phase J mein tune)
+  collab:
+    max-requests-per-hour: 30      # ASSUMPTION: join-request spam guard (Phase J mein tune)

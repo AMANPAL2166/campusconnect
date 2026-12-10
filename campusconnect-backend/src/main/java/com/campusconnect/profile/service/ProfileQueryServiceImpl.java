@@ -6,6 +6,7 @@ import com.campusconnect.profile.api.ProfileSummary;
 import com.campusconnect.profile.domain.Profile;
 import com.campusconnect.profile.repository.ProfileRepository;
 import com.campusconnect.profile.repository.UserSkillRepository;
+import com.campusconnect.profile.repository.UserSkillRow;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,6 +43,18 @@ class ProfileQueryServiceImpl implements ProfileQueryService {
             out.put(p.getUserId(), new ProfileSummary(p.getUserId(), p.getDisplayName(),
                     p.getDepartment(), avatars.resolve(p.getAvatarKey())));
         }
+        return out;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Map<Long, List<String>> getSkills(Collection<Long> userIds) {
+        if (userIds.isEmpty()) return Map.of();
+        Map<Long, List<String>> out = new HashMap<>();
+        for (UserSkillRow r : userSkills.findSkillsOfUsers(new HashSet<>(userIds))) {
+            out.computeIfAbsent(r.userId(), k -> new ArrayList<>()).add(r.name());
+        }
+        out.values().forEach(Collections::sort);
         return out;
     }
 }
