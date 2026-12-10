@@ -29,4 +29,10 @@ public interface UserSkillRepository extends JpaRepository<UserSkill, UserSkillI
     @Query(value = "INSERT INTO user_skills (user_id, skill_id, kind) VALUES (:userId, :skillId, :kind) "
             + "ON DUPLICATE KEY UPDATE user_id = user_id", nativeQuery = true)
     void insertIfAbsent(@Param("userId") Long userId, @Param("skillId") Long skillId, @Param("kind") String kind);
+    // Plan: PRIMARY (user_id, kind, skill_id) range per user.
+    @Query("select new com.campusconnect.profile.repository.UserSkillRow(us.id.userId, s.name) "
+            + "from UserSkill us join Skill s on s.id = us.id.skillId "
+            + "where us.id.userId in :userIds and us.id.kind = com.campusconnect.profile.domain.SkillKind.SKILL "
+            + "order by s.name")
+    List<UserSkillRow> findSkillsOfUsers(@Param("userIds") Collection<Long> userIds);
 }
