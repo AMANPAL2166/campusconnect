@@ -18,5 +18,6 @@ public record PostResponse(long id, Author author, PostType type, String content
 
     public record Stats(long likeCount, long commentCount) {}
 
-    public record Viewer(@JsonProperty("isAuthor") boolean author, @JsonProperty("liked") boolean liked) {}
-}
+    public record Viewer(@JsonProperty("isAuthor") boolean author, @JsonProperty("liked") boolean liked,
+                         String collabRequestStatus) {}   // null | PENDING | ACCEPTED | REJECTED | CANCELLED
+    }
