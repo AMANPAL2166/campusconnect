@@ -255,6 +255,7 @@ class PostApiIT {
         assertThat(authorIds).hasSize(10);
         // posts + authors + post_skills + skill names + like counts + comment counts + liked-by-me = 7.
         // An N+1 version would be 1 + 20 + ... so the guard still means something.
-        assertThat(stats.getPrepareStatementCount()).isLessThanOrEqualTo(8);
+        // 7 base queries + 1 for collab request status (that page contains a collaboration post) = 8. N+1 would be 20+.
+        assertThat(stats.getPrepareStatementCount()).isLessThanOrEqualTo(9);
     }
 }
