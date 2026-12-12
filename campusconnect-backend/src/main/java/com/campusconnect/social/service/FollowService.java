@@ -44,20 +44,17 @@ public class FollowService {
     }
 
     /** Idempotent: following twice is success twice. The event fires only for the call that really inserted. */
+    /** Idempotent: following twice is success twice. The event is published by the writer, only for a real insert. */
     public void follow(long me, long target) {
         if (me == target) throw ApiException.badRequest("CANNOT_FOLLOW_SELF", "You cannot follow yourself");
         followLimiter.acquireOrThrow(String.valueOf(me));
-        requireUser(target);     // FIRST: otherwise a missing-user FK error would look like "already following" (Phase E trap)
-
-        boolean created;
+        requireUser(target);     // FIRST: a missing-user FK error must not look like "already following" (Phase E trap)
         try {
             writer.insert(me, target);
-            created = true;
         } catch (DataIntegrityViolationException e) {
             if (!isDuplicateFollow(e)) throw e;     // FK / CHECK problems must NOT be hidden as success
-            created = false;                        // lost the race or a retry: the goal state is already true
+            // duplicate: the goal state is already true, and no event was published
         }
-        if (created) events.publishEvent(new UserFollowedEvent(me, target));
     }
 
     public void unfollow(long me, long target) {
