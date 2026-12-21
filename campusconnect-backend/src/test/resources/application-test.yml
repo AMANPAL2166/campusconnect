@@ -1,4 +1,15 @@
 app:
+  storage:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    region: ${S3_REGION:us-east-1}
+    bucket: ${S3_BUCKET:campusconnect-dev}
+    access-key: ${S3_ACCESS_KEY:minioadmin}
+    secret-key: ${S3_SECRET_KEY:minioadmin}
+    public-base-url: ${S3_PUBLIC_BASE_URL:http://localhost:9000/campusconnect-dev}
+    path-style: true
+    orphan-grace-hours: 24
+    avatar-uploads-per-hour: 100
+    max-image-bytes: 5242880
   auth:
     require-email-verification: false   # Part 1 tests log in right after register. Verification tests override this.
     refresh-reuse-grace-seconds: 0      # so a replay is treated as theft immediately
