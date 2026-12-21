@@ -32,4 +32,6 @@ public class ApiException extends RuntimeException {
     public static ApiException forbidden(String code, String msg)    { return new ApiException(HttpStatus.FORBIDDEN, code, msg); }
     public static ApiException notFound(String code, String msg)     { return new ApiException(HttpStatus.NOT_FOUND, code, msg); }
     public static ApiException conflict(String code, String msg)     { return new ApiException(HttpStatus.CONFLICT, code, msg); }
+    public static ApiException payloadTooLarge(String code, String msg)       { return new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, code, msg); }
+    public static ApiException unsupportedMediaType(String code, String msg)  { return new ApiException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, code, msg); }
 }
