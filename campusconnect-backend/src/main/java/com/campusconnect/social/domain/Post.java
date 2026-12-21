@@ -49,9 +49,14 @@ public class Post {
     protected Post() {}
 
     public Post(Long authorId, PostType type, String content, CollabStatus collabStatus) {
+        this(authorId, type, content, null, collabStatus);
+    }
+
+    public Post(Long authorId, PostType type, String content, String imageKey, CollabStatus collabStatus) {
         this.authorId = authorId;
         this.type = type;
         this.content = content;
+        this.imageKey = imageKey;
         this.collabStatus = collabStatus;
     }
 

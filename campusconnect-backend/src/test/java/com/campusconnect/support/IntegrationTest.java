@@ -1,5 +1,6 @@
 package com.campusconnect.support;
 
+import com.campusconnect.common.storage.InMemoryFileStorage;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
@@ -12,5 +13,9 @@ import java.lang.annotation.*;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import({MySqlContainerConfig.class, CapturingEmailSender.Config.class})
+@Import({
+        MySqlContainerConfig.class,
+        CapturingEmailSender.Config.class,
+        InMemoryFileStorage.Config.class
+})
 public @interface IntegrationTest {}

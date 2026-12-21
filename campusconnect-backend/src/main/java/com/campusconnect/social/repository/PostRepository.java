@@ -30,8 +30,13 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Query(value = "SELECT post_id AS postId, skill_id AS skillId FROM post_skills WHERE post_id IN (:postIds)",
             nativeQuery = true)
     List<PostSkillRow> findSkillRows(@Param("postIds") Collection<Long> postIds);
+
     // Following feed. Always includes the viewer's own id, so the IN list is never empty.
     List<Post> findByAuthorIdInAndIdLessThanOrderByIdDesc(Collection<Long> authorIds, Long before, Pageable page);
 
     long countByAuthorId(Long authorId);   // @SQLRestriction hides deleted posts; uses idx_posts_author
+
+    // JPQL, so @SQLRestriction applies: only keys of LIVE posts count as "in use". Plan: idx_posts_image_key.
+    @Query("select p.imageKey from Post p where p.imageKey in :keys")
+    List<String> findLiveImageKeys(@Param("keys") Collection<String> keys);
 }

@@ -43,6 +43,9 @@ public class Profile {
         this.userId = userId;
         this.displayName = displayName;
     }
+    public void setAvatarKey(String key) {
+        this.avatarKey = key;
+    }
 
     /** One method = one place where "what can change" is visible. userId and avatarKey are NOT editable here. */
     public void update(String displayName, String bio, String department,
