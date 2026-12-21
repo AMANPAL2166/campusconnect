@@ -1,3 +1,4 @@
+
 package com.campusconnect.profile.service;
 
 import com.campusconnect.profile.api.ProfileInitializer;
@@ -12,9 +13,12 @@ class ProfileInitializerImpl implements ProfileInitializer {
 
     private final ProfileRepository profiles;
 
-    ProfileInitializerImpl(ProfileRepository profiles) { this.profiles = profiles; }
+    ProfileInitializerImpl(ProfileRepository profiles) {
+        this.profiles = profiles;
+    }
 
-    // MANDATORY: must run inside the caller's transaction, so user + profile are atomic (Phase D).
+    // Must run inside the caller's transaction.
+    // This ensures user and profile creation are atomic.
     @Override
     @Transactional(propagation = Propagation.MANDATORY)
     public void createEmpty(long userId, String displayName) {
