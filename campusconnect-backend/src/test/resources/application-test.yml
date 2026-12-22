@@ -26,3 +26,5 @@ app:
     max-per-hour: 60        # ASSUMPTION: comment-spam guard (Phase J mein tune)
   collab:
     max-requests-per-hour: 100000
+  search:
+    max-per-minute: 100000
