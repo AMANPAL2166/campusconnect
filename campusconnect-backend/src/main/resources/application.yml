@@ -65,7 +65,16 @@ app:
     access-token-minutes: 15
     issuer: campusconnect
   storage:
-    public-base-url: ""      # filled in the storage branch; empty means avatarUrl = null
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    region: ${S3_REGION:us-east-1}
+    bucket: ${S3_BUCKET:campusconnect-dev}
+    access-key: ${S3_ACCESS_KEY:minioadmin}
+    secret-key: ${S3_SECRET_KEY:minioadmin}
+    public-base-url: ${S3_PUBLIC_BASE_URL:http://localhost:9000/campusconnect-dev}
+    path-style: true
+    orphan-grace-hours: 24
+    avatar-uploads-per-hour: 100
+    max-image-bytes: 5242880
   posts:
     max-per-hour: 20
   follows:
@@ -74,3 +83,6 @@ app:
     max-per-hour: 60        # ASSUMPTION: comment-spam guard (Phase J mein tune)
   collab:
     max-requests-per-hour: 30      # ASSUMPTION: join-request spam guard (Phase J mein tune)
+  search:
+    max-per-minute: 60          # ASSUMPTION: per-user limit (Phase J mein tune)
+    query-timeout-seconds: 3    # a runaway FULLTEXT query must not hold a DB connection
