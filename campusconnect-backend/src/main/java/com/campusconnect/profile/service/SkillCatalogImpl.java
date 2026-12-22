@@ -7,7 +7,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 @Service
 class SkillCatalogImpl implements SkillCatalog {
@@ -34,5 +40,15 @@ class SkillCatalogImpl implements SkillCatalog {
         Map<Long, String> out = new HashMap<>();
         for (Skill s : skills.findAllById(new HashSet<>(skillIds))) out.put(s.getId(), s.getName());
         return out;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<List<Long>> idsIfAllExist(Collection<String> rawNames) {
+        List<String> names = SkillNames.normalizeAll(new ArrayList<>(rawNames));
+        if (names.isEmpty()) return Optional.of(List.of());
+        List<Skill> found = skills.findByNameIn(names);
+        if (found.size() != names.size()) return Optional.empty();
+        return Optional.of(found.stream().map(Skill::getId).toList());
     }
 }

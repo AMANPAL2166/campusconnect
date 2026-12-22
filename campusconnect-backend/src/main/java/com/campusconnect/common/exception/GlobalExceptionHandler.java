@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-
+import org.springframework.dao.QueryTimeoutException;
 import java.util.List;
 import java.util.Map;
 
@@ -164,5 +164,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 HttpStatus.BAD_REQUEST,
                 request
         );
+    }
+    @ExceptionHandler(QueryTimeoutException.class)
+    ProblemDetail handleQueryTimeout(QueryTimeoutException ex) {
+        ProblemDetail pd = ProblemDetails.of(HttpStatus.SERVICE_UNAVAILABLE, "QUERY_TIMEOUT",
+                "That took too long. Try more specific words or filters.");
+        log.warn("Query timeout traceId={}", pd.getProperties().get("traceId"));
+        return pd;
     }
 }
