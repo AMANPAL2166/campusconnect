@@ -41,4 +41,24 @@ public final class Cursors {
         }
         return limit;
     }
+    private static final Pattern OFFSET_JSON = Pattern.compile("^\\{\"off\":(\\d{1,3})}$");
+
+    public static String encodeOffset(int offset) {
+        return Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(("{\"off\":" + offset + "}").getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** Ranked (relevance) lists cannot use an id cursor, so they page by offset. No cursor = 0. Valid: 1..49. */
+    public static int decodeOffset(String cursor) {
+        if (cursor == null || cursor.isBlank()) return 0;
+        try {
+            Matcher m = OFFSET_JSON.matcher(new String(Base64.getUrlDecoder().decode(cursor), StandardCharsets.UTF_8));
+            if (m.matches()) {
+                int off = Integer.parseInt(m.group(1));
+                if (off >= 1 && off < RankedPaging.MAX_RESULTS) return off;
+            }
+        } catch (IllegalArgumentException ignored) {   // bad Base64 or number: fall through to 400
+        }
+        throw ApiException.badRequest("INVALID_CURSOR", "Invalid cursor");
+    }
 }
